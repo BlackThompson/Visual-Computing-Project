@@ -54,12 +54,14 @@ type StoreState = {
   contourMetrics: ContourMetrics | null;
   simplificationMetrics: SimplificationMetrics | null;
   mesh: MeshPayload;
+  meshColor: string;
   setContourConfig: (cfg: Partial<ContourExtractionConfig>) => void;
   setSimplificationConfig: (cfg: Partial<SimplificationConfig>) => void;
   setMeshConfig: (cfg: Partial<MeshConfig>) => void;
   setContourMetrics: (m: ContourMetrics | null) => void;
   setSimplificationMetrics: (m: SimplificationMetrics | null) => void;
   setMesh: (mesh: MeshPayload) => void;
+  setMeshColor: (color: string) => void;
 };
 
 export const useSketch3DStore = create<StoreState>((set) => ({
@@ -85,6 +87,7 @@ export const useSketch3DStore = create<StoreState>((set) => ({
   contourMetrics: null,
   simplificationMetrics: null,
   mesh: null,
+  meshColor: "#4fc3f7",
   setContourConfig: (cfg) =>
     set((state) => ({ contourConfig: { ...state.contourConfig, ...cfg } })),
   setSimplificationConfig: (cfg) =>
@@ -95,7 +98,8 @@ export const useSketch3DStore = create<StoreState>((set) => ({
     set((state) => ({ meshConfig: { ...state.meshConfig, ...cfg } })),
   setContourMetrics: (m) => set({ contourMetrics: m }),
   setSimplificationMetrics: (m) => set({ simplificationMetrics: m }),
-  setMesh: (mesh) => set({ mesh })
+  setMesh: (mesh) => set({ mesh }),
+  setMeshColor: (meshColor) => set({ meshColor })
 }));
 
 

@@ -18,7 +18,8 @@ export const App: React.FC = () => {
       </div>
       <div className="right-panel">
         <div className="viewport-header">
-          Sketch to 3D – React frontend (connected to C++ service)
+          <span>Sketch to 3D – Web frontend</span>
+          <span className="badge-live">C++ service online</span>
         </div>
         <div className="viewport-canvas">
           <ThreeDView />

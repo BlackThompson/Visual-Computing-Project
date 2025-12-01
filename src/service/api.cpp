@@ -248,6 +248,7 @@ void runExperiment2(const PipelineConfig& config)
         if (lvl.epsilon <= 0.0f)
         {
             cfg.method = SimplificationMethod::None;
+            cfg.epsilon = 0.0f;
         }
         else
         {

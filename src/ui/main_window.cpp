@@ -657,6 +657,7 @@ void MainWindow::runExperiment2()
         if (lvl.epsilon <= 0.0f)
         {
             cfg.method = sketch3d::SimplificationMethod::None;
+            cfg.epsilon = 0.0f;
         }
         else
         {

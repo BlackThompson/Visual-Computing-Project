@@ -5,6 +5,8 @@ export const MeshPanel: React.FC = () => {
   const meshConfig = useSketch3DStore((s) => s.meshConfig);
   const setMeshConfig = useSketch3DStore((s) => s.setMeshConfig);
   const mesh = useSketch3DStore((s) => s.mesh);
+  const meshColor = useSketch3DStore((s) => s.meshColor);
+  const setMeshColor = useSketch3DStore((s) => s.setMeshColor);
 
   return (
     <div className="group">
@@ -45,6 +47,14 @@ export const MeshPanel: React.FC = () => {
               revolveSegments: Number(e.target.value) || 8
             })
           }
+        />
+      </div>
+      <div className="field">
+        <label>Mesh color</label>
+        <input
+          type="color"
+          value={meshColor}
+          onChange={(e) => setMeshColor(e.target.value)}
         />
       </div>
       <div className="metrics">

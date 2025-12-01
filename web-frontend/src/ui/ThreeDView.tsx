@@ -6,6 +6,7 @@ import * as THREE from "three";
 
 const MeshGeometry: React.FC = () => {
   const mesh = useSketch3DStore((s) => s.mesh);
+  const meshColor = useSketch3DStore((s) => s.meshColor);
 
   const geometry = useMemo(() => {
     if (!mesh) return null;
@@ -32,7 +33,7 @@ const MeshGeometry: React.FC = () => {
 
   return (
     <mesh geometry={geometry}>
-      <meshStandardMaterial color="#4fc3f7" />
+      <meshStandardMaterial color={meshColor} />
     </mesh>
   );
 };
