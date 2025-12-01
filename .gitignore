@@ -1,6 +1,7 @@
 # Build directories
 /build/
 /cmake-build-*/
+/report/
 
 # CMake generated files
 CMakeCache.txt
@@ -48,4 +49,12 @@ third_party/imgui/.vs/
 third_party/imgui/bin/
 third_party/imgui/obj/
 
-
+# LaTeX report artifacts
+report/*.aux
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+report/*.pdf
+report/*.synctex.gz
+report/*.toc
