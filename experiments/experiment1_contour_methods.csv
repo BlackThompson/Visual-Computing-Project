@@ -1,4 +1,0 @@
-method,contour_count,avg_length,time_ms,blur_kernel,canny_t1,canny_t2,adaptive_block,adaptive_c
-canny,21,18.519365,0.629737,5,50.000000,150.000000,9,2.000000
-otsu,1,2043.000000,0.631634,5,50.000000,150.000000,9,2.000000
-adaptive,1,2043.000000,2.013356,5,50.000000,150.000000,9,2.000000

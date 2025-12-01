@@ -1,8 +1,11 @@
-## Sketch-Based 3D Shape Generation (C++ / OpenCV / OpenGL / Qt Widgets)
+## Sketch-Based 3D Shape Generation (C++ core / React Web Frontend)
 
 This project converts 2D sketches into 3D geometry using extrusion and surface-of-revolution techniques.
-It is written in modern C++ (C++17) and uses OpenCV for image and contour processing, and OpenGL + Qt
-Widgets for real-time visualization in a desktop-style GUI.
+The core is written in modern C++ (C++17) with OpenCV for image and contour processing. Two frontends are
+available:
+
+- A legacy Qt Widgets desktop GUI.
+- A new React + Three.js web frontend that talks to a lightweight C++ HTTP service.
 
 The final application provides:
 - A GUI (Qt Widgets) where you can:
@@ -22,7 +25,9 @@ The final application provides:
    - Qt Widgets and OpenGL (Qt 5 example):
      - `sudo apt install qtbase5-dev`
    - OpenGL development headers and utilities:
-     - `sudo apt install mesa-common-dev mesa-utils`
+   - `sudo apt install mesa-common-dev mesa-utils`
+
+3. (Optional, for the React web frontend) Install Node.js and npm (v18+ recommended).
 
 ### 2. Building the project
 
@@ -34,9 +39,10 @@ The final application provides:
 2. If CMake fails, check:
    - That `libopencv-dev`, `qtbase5-dev` (or equivalent Qt 6 packages), and Mesa packages are installed.
 
-### 3. Verifying that everything works
+### 3. Running the legacy Qt GUI (optional)
 
-Run the application from the `build` directory:
+From the `build` directory:
+
 - `./src/sketch_to_3d`
 
 You should see a Qt window with:
@@ -45,7 +51,31 @@ You should see a Qt window with:
 
 If the window opens and you can interact with the GUI, the environment is correctly configured.
 
-### 4. Using the GUI
+### 4. Running the C++ HTTP service + React web frontend
+
+1. Start the C++ service (from `build/`):
+
+   - `./src/sketch3d_service 5174`
+
+   The service listens on `http://127.0.0.1:5174` and exposes endpoints under `/api/...`
+   for contour extraction, mesh generation, OBJ export, and the three experiments.
+
+2. In another terminal, start the React dev server:
+
+   - `cd web-frontend`
+   - `npm install` (first time only; you may need to run with `--legacy-peer-deps` on some setups)
+   - `npm run dev`
+
+3. Open the browser at the URL printed by Vite (typically `http://localhost:5173`).
+
+The web UI provides:
+- A left control panel for sketch path, contour extraction, simplification, 3D generation, and experiments.
+- A right-hand 3D viewport implemented with react-three-fiber + Three.js.
+
+Currently, the sketch is loaded from a file path on disk (e.g. `assets/example.png`) which is passed
+directly to the C++ service. Future iterations can add in-browser drawing.
+
+### 5. Using the legacy Qt GUI
 
 - **Sketch input panel**:
   - **Load image**: enter a relative path (e.g., `assets/example.png`) and press
@@ -76,7 +106,7 @@ If the window opens and you can interact with the GUI, the environment is correc
   - To export the mesh for external inspection, enter an OBJ path (for example
     `experiments/mesh.obj`) and press `Export current mesh as OBJ`.
 
-### 5. Experiments for the report
+### 6. Experiments for the report
 
 All experiment logs are written as CSV files under the `experiments/` directory
 (relative to the build directory). You can open them in Python, MATLAB, Excel,
