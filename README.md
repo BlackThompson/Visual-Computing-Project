@@ -25,7 +25,7 @@ The final application provides:
    - Qt Widgets and OpenGL (Qt 5 example):
      - `sudo apt install qtbase5-dev`
    - OpenGL development headers and utilities:
-   - `sudo apt install mesa-common-dev mesa-utils`
+     - `sudo apt install mesa-common-dev mesa-utils`
 
 3. (Optional, for the React web frontend) Install Node.js and npm (v18+ recommended).
 

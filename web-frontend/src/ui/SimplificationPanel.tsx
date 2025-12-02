@@ -37,14 +37,16 @@ export const SimplificationPanel: React.FC = () => {
         revolve_segments: meshConfig.revolveSegments
       });
 
-      // For now we only have mesh metrics from the backend; simplification
-      // metrics would require extending the protocol. Record a placeholder.
-      setSimplMetrics({
-        originalPointCount: 0,
-        simplifiedPointCount: 0,
-        reductionRatio: 0,
-        meanSquaredError: 0
-      });
+      if (mesh.simplification) {
+        setSimplMetrics({
+          originalPointCount: mesh.simplification.originalPointCount,
+          simplifiedPointCount: mesh.simplification.simplifiedPointCount,
+          reductionRatio: mesh.simplification.reductionRatio,
+          meanSquaredError: mesh.simplification.meanSquaredError
+        });
+      } else {
+        setSimplMetrics(null);
+      }
       setMesh(mesh);
     } catch (err) {
       console.error(err);

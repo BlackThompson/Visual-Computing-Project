@@ -305,7 +305,9 @@ PipelineConfig buildConfigFromParams(const std::map<std::string, std::string>& p
     return cfg;
 }
 
-std::string meshToJson(const Mesh3D& mesh, const sketch3d::MeshGenerationMetrics& metrics)
+std::string meshToJson(const Mesh3D& mesh,
+                       const sketch3d::MeshGenerationMetrics& metrics,
+                       const sketch3d::SimplificationMetrics* simplMetrics)
 {
     std::ostringstream oss;
     oss << "{";
@@ -314,6 +316,16 @@ std::string meshToJson(const Mesh3D& mesh, const sketch3d::MeshGenerationMetrics
     oss << "\"triangleCount\":" << metrics.stats.triangleCount << ",";
     oss << "\"buildTimeMs\":" << metrics.buildTimeMs;
     oss << "},";
+
+    if (simplMetrics)
+    {
+        oss << "\"simplification\":{";
+        oss << "\"originalPointCount\":" << simplMetrics->originalPointCount << ",";
+        oss << "\"simplifiedPointCount\":" << simplMetrics->simplifiedPointCount << ",";
+        oss << "\"reductionRatio\":" << simplMetrics->reductionRatio << ",";
+        oss << "\"meanSquaredError\":" << simplMetrics->meanSquaredError;
+        oss << "},";
+    }
 
     // Positions as flat array [x0,y0,z0,x1,y1,z1,...]
     oss << "\"positions\":[";
@@ -457,12 +469,10 @@ void handleClient(int clientFd)
         (void)contourMetrics;
 
         auto simplMetrics = sketch3d::service::runSimplificationOnLongest(cfg, contours);
-        (void)simplMetrics;
-
         Mesh3D mesh;
         auto meshMetrics = sketch3d::service::runMeshGeneration(cfg, contours, mesh);
 
-        const std::string bodyJson = meshToJson(mesh, meshMetrics);
+        const std::string bodyJson = meshToJson(mesh, meshMetrics, &simplMetrics);
         sendHttpResponse(clientFd, 200, "OK", bodyJson, "application/json");
     }
     else if (path == "/api/mesh/export-obj")

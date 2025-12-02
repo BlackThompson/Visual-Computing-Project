@@ -40,6 +40,12 @@ export type MeshResponseDto = {
     triangleCount: number;
     buildTimeMs: number;
   };
+  simplification?: {
+    originalPointCount: number;
+    simplifiedPointCount: number;
+    reductionRatio: number;
+    meanSquaredError: number;
+  };
   positions: number[];
   indices: number[];
 };
