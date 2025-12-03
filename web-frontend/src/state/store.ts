@@ -20,6 +20,7 @@ export type MeshConfig = {
   meshMethod: "extrusion" | "revolution";
   extrusionHeight: number;
   revolveSegments: number;
+  fillCaps: boolean;
 };
 
 export type ContourMetrics = {
@@ -82,7 +83,8 @@ export const useSketch3DStore = create<StoreState>((set) => ({
   meshConfig: {
     meshMethod: "extrusion",
     extrusionHeight: 1,
-    revolveSegments: 64
+    revolveSegments: 64,
+    fillCaps: true
   },
   contourMetrics: null,
   simplificationMetrics: null,

@@ -29,7 +29,8 @@ export const ExperimentsPanel: React.FC = () => {
         target_points: simplificationConfig.targetPoints,
         mesh_method: meshConfig.meshMethod,
         extrusion_height: meshConfig.extrusionHeight,
-        revolve_segments: meshConfig.revolveSegments
+        revolve_segments: meshConfig.revolveSegments,
+        fill_caps: meshConfig.fillCaps
       });
       setStatus(`Experiment ${id} finished. CSV written under experiments/.`);
     } catch (err) {

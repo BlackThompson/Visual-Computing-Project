@@ -76,7 +76,7 @@ ContourExtractionMetrics extractContours(
         cv::threshold(gray, binaryOrEdges,
                       config.binaryThreshold,
                       255,
-                      cv::THRESH_BINARY | cv::THRESH_OTSU);
+                      cv::THRESH_BINARY_INV | cv::THRESH_OTSU);
         break;
     }
 
@@ -94,7 +94,7 @@ ContourExtractionMetrics extractContours(
             binaryOrEdges,
             255,
             cv::ADAPTIVE_THRESH_MEAN_C,
-            cv::THRESH_BINARY,
+            cv::THRESH_BINARY_INV,
             blockSize,
             config.adaptiveC);
 

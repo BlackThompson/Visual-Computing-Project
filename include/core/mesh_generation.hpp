@@ -12,6 +12,7 @@ namespace sketch3d
 struct ExtrusionConfig
 {
     float height = 1.0f; ///< Extrusion distance along +Z.
+    bool fillCaps = true; ///< Whether to create top and bottom caps.
 };
 
 /**
@@ -21,6 +22,7 @@ struct RevolutionConfig
 {
     int radialSegments = 48; ///< Number of segments around the rotation axis.
     bool closeSeam = true;   ///< Whether to generate triangles that close the 360° seam.
+    bool fillCaps = true;    ///< Whether to create caps at both ends of the profile.
 };
 
 /**

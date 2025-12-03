@@ -57,8 +57,14 @@ export const SketchPanel: React.FC = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
+
+    // Map mouse position in CSS pixels to the canvas's internal coordinate
+    // system, which may differ due to borders, scaling, or device pixel ratio.
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
+
     isDrawingRef.current = true;
     lastPosRef.current = { x, y };
   };
@@ -73,8 +79,10 @@ export const SketchPanel: React.FC = () => {
     if (!ctx) return;
 
     const rect = canvas.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
 
     const last = lastPosRef.current;
     ctx.strokeStyle = "#000000";

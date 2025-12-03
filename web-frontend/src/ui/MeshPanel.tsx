@@ -50,6 +50,18 @@ export const MeshPanel: React.FC = () => {
         />
       </div>
       <div className="field">
+        <label>Fill caps (both ends)</label>
+        <input
+          type="checkbox"
+          checked={meshConfig.fillCaps}
+          onChange={(e) =>
+            setMeshConfig({
+              fillCaps: e.target.checked
+            })
+          }
+        />
+      </div>
+      <div className="field">
         <label>Mesh color</label>
         <input
           type="color"

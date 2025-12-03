@@ -293,14 +293,26 @@ PipelineConfig buildConfigFromParams(const std::map<std::string, std::string>& p
 
     // Mesh config defaults.
     cfg.extrusion.height = 1.0f;
+    cfg.extrusion.fillCaps = true;
     cfg.revolution.radialSegments = 64;
     cfg.revolution.closeSeam = true;
+    cfg.revolution.fillCaps = true;
     cfg.useExtrusion = (get("mesh_method", "extrusion") != "revolution");
 
     if (!get("extrusion_height").empty())
         cfg.extrusion.height = std::stof(get("extrusion_height"));
     if (!get("revolve_segments").empty())
         cfg.revolution.radialSegments = std::stoi(get("revolve_segments"));
+    if (!get("fill_caps").empty())
+    {
+        const std::string v = get("fill_caps");
+        // Accept common truthy/falsey textual representations.
+        const bool enabled =
+            !(v == "0" || v == "false" || v == "False" || v == "FALSE");
+
+        cfg.extrusion.fillCaps = enabled;
+        cfg.revolution.fillCaps = enabled;
+    }
 
     return cfg;
 }

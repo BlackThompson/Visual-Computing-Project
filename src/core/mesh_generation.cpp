@@ -138,8 +138,11 @@ MeshGenerationMetrics generateExtrudedMesh(
         }
     };
 
-    triangulateCap(bottomIndices, /*topCap=*/false);
-    triangulateCap(topIndices, /*topCap=*/true);
+    if (config.fillCaps)
+    {
+        triangulateCap(bottomIndices, /*topCap=*/false);
+        triangulateCap(topIndices, /*topCap=*/true);
+    }
 
     computeVertexNormals(mesh);
     metrics.stats = computeMeshStats(mesh);
@@ -235,6 +238,67 @@ MeshGenerationMetrics generateRevolvedMesh(
             mesh.indices.push_back(i11);
             mesh.indices.push_back(i01);
         }
+    }
+
+    // Optionally create caps at both ends of the profile (bottom / top discs).
+    if (config.fillCaps && profileCount >= 2)
+    {
+        auto triangulateRingCap = [&mesh, &indexAt, segments, profileCount](
+                                      bool topCap)
+        {
+            std::vector<unsigned int> ring;
+            ring.reserve(static_cast<std::size_t>(segments));
+
+            const std::size_t profileIndex = topCap ? (profileCount - 1) : 0;
+
+            for (int s = 0; s < segments; ++s)
+            {
+                ring.push_back(indexAt(s, profileIndex));
+            }
+
+            if (ring.size() < 3)
+                return;
+
+            // Compute centroid for the fan center.
+            Vec3f center{0.0f, 0.0f, 0.0f};
+            for (unsigned int idx : ring)
+            {
+                const Vec3f& p = mesh.positions[idx];
+                center.x += p.x;
+                center.y += p.y;
+                center.z += p.z;
+            }
+            const float invN = 1.0f / static_cast<float>(ring.size());
+            center.x *= invN;
+            center.y *= invN;
+            center.z *= invN;
+
+            const unsigned int cIdx = addVertex(mesh, center.x, center.y, center.z);
+
+            const std::size_t nRing = ring.size();
+            for (std::size_t i = 0; i < nRing; ++i)
+            {
+                const std::size_t next = (i + 1) % nRing;
+                const unsigned int i0 = ring[i];
+                const unsigned int i1 = ring[next];
+
+                if (topCap)
+                {
+                    mesh.indices.push_back(cIdx);
+                    mesh.indices.push_back(i0);
+                    mesh.indices.push_back(i1);
+                }
+                else
+                {
+                    mesh.indices.push_back(cIdx);
+                    mesh.indices.push_back(i1);
+                    mesh.indices.push_back(i0);
+                }
+            }
+        };
+
+        triangulateRingCap(/*topCap=*/false);
+        triangulateRingCap(/*topCap=*/true);
     }
 
     computeVertexNormals(mesh);
