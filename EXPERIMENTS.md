@@ -135,29 +135,34 @@ Study how contour simplification (mainly Douglas–Peucker) trades off between:
 
 ### Parameter Levels
 
-The experiment uses four simplification levels, which correspond to the rows written by `runExperiment2` into `experiment2_simplification.csv`:
+The experiment uses five simplification levels, which correspond to the rows written by `runExperiment2` into `experiment2_simplification.csv`:
 
 - **none**
   - `method = none`
   - `epsilon = 0.0`
   - `targetPointCount = 0` (ignored)
 
-- **low**
+- **douglas_low**
   - `method = douglas`
   - `epsilon = 1.0`
   - `targetPointCount = 128`
 
-- **medium**
+- **douglas_medium**
   - `method = douglas`
   - `epsilon = 3.0`
   - `targetPointCount = 64`
 
-- **high**
+- **douglas_high**
   - `method = douglas`
   - `epsilon = 6.0`
   - `targetPointCount = 32`
 
-These values are encoded directly in the C++ implementation of `runExperiment2` and define a progression from almost no simplification to aggressive reduction.
+- **uniform_64**
+  - `method = uniform`
+  - `epsilon = 0.0` (not used)
+  - `targetPointCount = 64`
+
+These values are encoded directly in the C++ implementation of `runExperiment2` and define a progression from almost no simplification to aggressive reduction, plus one uniform-resampling configuration at a medium contour complexity for direct comparison against Douglas–Peucker.
 
 ### Metrics
 

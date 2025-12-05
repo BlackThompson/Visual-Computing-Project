@@ -232,29 +232,25 @@ void runExperiment2(const PipelineConfig& config)
         const char* name;
         float epsilon;
         int targetPts;
+        SimplificationMethod method;
     };
 
+    // Keep the original Douglas–Peucker sweep, and add one Uniform resample
+    // configuration for direct comparison at a medium complexity.
     Level levels[] = {
-        {"none", 0.0f, 0},
-        {"low", 1.0f, 128},
-        {"medium", 3.0f, 64},
-        {"high", 6.0f, 32}};
+        {"none", 0.0f, 0, SimplificationMethod::None},
+        {"douglas_low", 1.0f, 128, SimplificationMethod::DouglasPeucker},
+        {"douglas_medium", 3.0f, 64, SimplificationMethod::DouglasPeucker},
+        {"douglas_high", 6.0f, 32, SimplificationMethod::DouglasPeucker},
+        {"uniform_64", 0.0f, 64, SimplificationMethod::UniformResample}};
 
     for (const auto& lvl : levels)
     {
         SimplificationMetrics simpMetrics;
         Contour2D simplified;
 
-        if (lvl.epsilon <= 0.0f)
-        {
-            cfg.method = SimplificationMethod::None;
-            cfg.epsilon = 0.0f;
-        }
-        else
-        {
-            cfg.method = SimplificationMethod::DouglasPeucker;
-            cfg.epsilon = lvl.epsilon;
-        }
+        cfg.method = lvl.method;
+        cfg.epsilon = lvl.epsilon;
         cfg.targetPointCount = lvl.targetPts;
 
         simpMetrics = simplifyContour(*base, cfg, simplified);

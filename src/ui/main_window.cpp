@@ -641,29 +641,25 @@ void MainWindow::runExperiment2()
         const char* name;
         float epsilon;
         int targetPts;
+        sketch3d::SimplificationMethod method;
     };
 
+    // Same presets as the HTTP service experiment implementation, including
+    // a Uniform resample level for direct comparison.
     Level levels[] = {
-        {"none", 0.0f, 0},
-        {"low", 1.0f, 128},
-        {"medium", 3.0f, 64},
-        {"high", 6.0f, 32}};
+        {"none", 0.0f, 0, sketch3d::SimplificationMethod::None},
+        {"douglas_low", 1.0f, 128, sketch3d::SimplificationMethod::DouglasPeucker},
+        {"douglas_medium", 3.0f, 64, sketch3d::SimplificationMethod::DouglasPeucker},
+        {"douglas_high", 6.0f, 32, sketch3d::SimplificationMethod::DouglasPeucker},
+        {"uniform_64", 0.0f, 64, sketch3d::SimplificationMethod::UniformResample}};
 
     for (const auto& lvl : levels)
     {
         sketch3d::SimplificationMetrics simpMetrics;
         sketch3d::Contour2D simplified;
 
-        if (lvl.epsilon <= 0.0f)
-        {
-            cfg.method = sketch3d::SimplificationMethod::None;
-            cfg.epsilon = 0.0f;
-        }
-        else
-        {
-            cfg.method = sketch3d::SimplificationMethod::DouglasPeucker;
-            cfg.epsilon = lvl.epsilon;
-        }
+        cfg.method = lvl.method;
+        cfg.epsilon = lvl.epsilon;
         cfg.targetPointCount = lvl.targetPts;
 
         simpMetrics = sketch3d::simplifyContour(*base, cfg, simplified);
